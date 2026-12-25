@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T22:51:11-05:00",
+  "generated_at": "2026-12-24T22:52:36-05:00",
   "location": "Sherbrooke airport, Quebec",
   "timezone": "America/Toronto",
   "units": {
@@ -14,7 +14,7 @@
     "Observations: Environment and Climate Change Canada"
   ],
   "forecast": {
-    "updated_at": "2026-12-24T22:51:11-05:00",
+    "updated_at": "2026-12-24T22:52:36-05:00",
     "days": [
       {
         "date": "2026-12-24",
