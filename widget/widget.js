@@ -50,20 +50,26 @@ const viewOf = ctx => {
   if (!d) return null;
   const kind = kindOf(d.hi), votes = d.models.filter(m => m.hi != null);
   const sky = x => (x.wet == null ? "Pluie incertaine" : !x.wet ? "Temps sec" : x.hi <= 0 ? "Neige" : x.lo >= 3 ? "Pluie" : "Pluie ou neige");
-  return { d, days, kind, kindOf, deg, unit, k: KINDS[kind], sky: sky(d), us, agree: votes.filter(m => kindOf(m.hi) === kind).length + " modèles sur " + votes.length };
+  // "Neige 24 %", and how much: rain in mm, snow in cm.
+  const chance = x => (x.pop == null ? sky(x) : ({ rain: "Pluie", snow: "Neige", mixed: "Mixte" }[x.type] ?? (x.hi <= 1 ? "Neige" : "Pluie")) + " " + x.pop + " %");
+  const qty = (n, u) => (n < 10 ? comma(n) : String(Math.round(n))) + " " + u;
+  const rain = d.type === "rain" || d.type === "mixed" ? qty(d.rain, "mm") : null, snow = d.type === "snow" || d.type === "mixed" ? qty(d.snow, "cm") : null;
+  return { chance: chance(d), rain, snow, d, days, kind, kindOf, deg, unit, k: KINDS[kind], sky: sky(d), us, agree: votes.filter(m => kindOf(m.hi) === kind).length + " modèles sur " + votes.length };
 };
 const ask = (font = 15) => Text("Heille, fait‑tu frette? J’ai‑tu besoin d’un coton ouaté?", { font, weight: "regular", color: GRAY, lineLimit: 3, lineGap: 1, ...LEFT });
 const verdict = (v, font) => t(v.k.word, font, "bold", { accentable: true, ...LEFT });
 
-const drop = () => Icon("drop", { font: 17, style: "fill", color: INK, label: "Précipitations" });
+const drop = () => Icon("drop", { font: 17, style: "fill", color: INK, label: "Pluie" }), flake = () => Icon("snowflake", { font: 17, color: INK, label: "Neige" });
+const marks = d => [d.type === "rain" || d.type === "mixed" || (d.wet && !d.type) ? drop() : null, d.type === "snow" || d.type === "mixed" ? flake() : null];
 // The week: 1 garment for each day, all 7 in view.
 const week = (v, w, size = 32) => HStack({ align: "top", spacing: 0, width: w }, v.days.slice(0, 7).map((d, i) => VStack({ spacing: 4, width: w / Math.min(7, v.days.length) },
-  soft(i ? sayDay(d.day, "fr-CA", { weekday: "short" }).replace(".", "") : "Auj.", 13, i ? {} : { color: INK, weight: "semibold" }), garment(v.kindOf(d.hi), size, true),
+  soft(i ? sayDay(d.day, "fr-CA", { weekday: "short" }).replace(".", "") + (d.unsure ? " ?" : "") : "Auj.", 13, i ? {} : { color: INK, weight: "semibold" }), garment(v.kindOf(d.hi), size, true),
   VStack({ spacing: 6 }, t(v.deg(d.hi), 15, "semibold"), soft(v.deg(d.lo), 15)),
-  HStack({ spacing: 0, height: 17 }, d.wet ? drop() : null, d.unsure ? Icon("question", { font: 17, weight: "bold", color: INK, label: "Incertain" }) : null))));
-// How far off each model was: 3 columns.
-const scores = (v, acc, w) => HStack({ align: "top", spacing: 0, width: w }, acc.map(a => VStack({ align: "leading", spacing: 5, width: w / acc.length, frameAlign: "leading" },
-  t(a.name + ", " + a.m.days + " j", 13, "semibold"), soft("Écart " + (a.m.err == null ? "–" : comma(a.m.err * (v.us ? 1.8 : 1)) + "°")), soft("Pluie " + (a.m.pct == null ? "–" : a.m.pct + " %")))));
+  HStack({ spacing: 0, height: 17 }, marks(d)), soft(d.pop == null ? "–" : d.pop + " %"))));
+// How far off each model was, and how often it called wet or dry right: 2 rows, 1 column for each model.
+const scores = (v, acc, w) => { const total = acc.reduce((n, a) => n + a.name.length + 5, 0) || 1, col = a => (w - 66) * (a.name.length + 5) / total, days = Math.max(0, ...acc.map(a => a.m.days)) + " j";
+  const line = (name, cell) => HStack({ spacing: 0, width: w }, soft(name, 13, { width: 66, frameAlign: "leading" }), acc.map(a => t(cell(a), 13, "regular", { width: col(a), frameAlign: "trailing" })));
+  return VStack({ align: "leading", spacing: 6, width: w }, line("Écart " + days, a => a.name + " " + (a.m.err == null ? "–" : comma(a.m.err * (v.us ? 1.8 : 1)) + "°")), line("Pluie " + days, a => (a.m.pct == null ? "–" : a.m.pct + " %"))); };
 // What each model says for today.
 const models = (v, w) => VStack({ align: "leading", spacing: 8, width: w }, t("Les modèles aujourd’hui", 15, "semibold", LEFT), v.d.models.map(m => HStack({ spacing: 8, height: 32, width: w },
   garment(v.kindOf(m.hi ?? v.d.hi), 28, true), t(m.name, 15, "semibold", { width: 72, frameAlign: "leading" }), soft(v.deg(m.hi) + " / " + v.deg(m.lo), 15, LEFT),
@@ -80,6 +86,7 @@ widget = {
     const data = await r.json(), list = data.forecast?.days;
     if (!Array.isArray(list) || !list.length) throw new Error("no forecast in weather file");
     ctx.state.days = list.slice(0, 7).map(d => ({ day: dayOf(d.date, ZONE), hi: d.consensus.high, lo: d.consensus.low, wet: d.consensus.precipitation === null ? null : d.consensus.precipitation === "wet", unsure: !!d.consensus.uncertain,
+      pop: d.consensus.probability ?? null, rain: d.consensus.rain_mm ?? 0, snow: d.consensus.snow_cm ?? 0, type: d.consensus.precipitation_type ?? null,
       models: Object.entries(d.models ?? {}).slice(0, 4).map(([name, m]) => ({ name, hi: m.high, lo: m.low, mm: m.precip })) }));
     const part = s => ({ err: s?.temp_error_c ?? null, pct: s?.precip_correct_pct ?? null, days: s?.temp_days ?? 0 });
     ctx.state.acc = Object.fromEntries(Object.entries(data.accuracy ?? {}).slice(0, 4).map(([name, a]) => [name, { w: part(a.last_7_days), m: part(a.last_30_days) }]));
@@ -92,26 +99,26 @@ widget = {
       HStack({ ...LEFT }, t(ctx.loadError || ctx.state.days ? "Météo à venir" : "Ça s’en vient", 17, "semibold", LEFT))));
     const rule = (w, h, x, y) => Rectangle({ fill: RULE, width: w, height: h, offset: { x, y } });
     const temp = font => t(v.deg(v.d.hi) + v.unit, font, "bold", { contentTransition: "numericText", minScale: 0.7 });
-    if (f === "small") return ZStack(root, rule(W - 40, 1, 20, 84), VStack({ align: "leading", spacing: 0, ...FULL },
-      HStack({ spacing: 6, height: 84, padding: { horizontal: 20 }, maxWidth: "infinity" }, garment(v.kind, 60), VStack({ align: "trailing", spacing: 6, maxWidth: "infinity", frameAlign: "trailing" }, temp(20), HStack({ spacing: 2 }, v.d.wet ? drop() : null, soft(v.deg(v.d.lo), 15, { minScale: 0.7 })))),
-      VStack({ align: "leading", spacing: 6, padding: { horizontal: 20, bottom: 20 }, ...FULL, frameAlign: "bottomLeading" }, soft("Fait-tu frette?", 15), verdict(v, 17))));
-    const temps = HStack({ align: "baseline", spacing: 6 }, temp(20), soft(v.deg(v.d.lo), 20)), sky = soft(v.sky, 15, LEFT), agree = soft(v.agree, 15, LEFT), tail = HStack({ spacing: 4, ...LEFT }, agree, v.d.wet ? drop() : null), gap = Spacer({ minLength: 0 });
+    if (f === "small") return ZStack(root, VStack({ align: "leading", spacing: 0, ...FULL },
+      HStack({ spacing: 6, height: 70, padding: { horizontal: 20, top: 8 }, maxWidth: "infinity" }, garment(v.kind, 58), HStack({ maxWidth: "infinity", frameAlign: "trailing" }, temp(20))),
+      VStack({ align: "leading", spacing: 6, padding: { horizontal: 20, bottom: 20 }, ...FULL, frameAlign: "bottomLeading" }, soft("Fait-tu frette?", 15), verdict(v, 17), soft(v.chance, 15))));
+    const temps = HStack({ align: "baseline", spacing: 6 }, temp(20), soft(v.deg(v.d.lo), 20)), chance = soft(v.chance, 15), sky = soft([v.chance, v.rain, v.snow].filter(Boolean).join(", "), 15, { ...LEFT, minScale: 0.85 }), agree = soft(v.agree, 15, LEFT), tail = HStack({ spacing: 4, ...LEFT }, agree, v.snow ?? v.rain ? t(v.snow ?? v.rain, 15, "semibold", { fixedSize: true }) : null), gap = Spacer({ minLength: 0 });
     if (f === "medium") return ZStack(root, HStack({ spacing: 0, ...FULL },
-      VStack({ spacing: 4, width: 124, height: H }, garment(v.kind, 88), temps),
+      VStack({ spacing: 8, width: 124, height: H }, garment(v.kind, 66), temps, chance),
       VStack({ align: "leading", spacing: 0, padding: { leading: 16, trailing: 20, vertical: 20 }, ...FULL }, ask(), gap, verdict(v, 28), gap, tail)));
     if (f === "extraWide") { const half = W / 2, w = half - 40;
       return ZStack(root, rule(1, H - 40, half, 20), HStack({ spacing: 0, ...FULL },
         VStack({ align: "leading", spacing: 6, padding: 20, width: half, height: H }, garment(v.kind, 128), gap, ask(), verdict(v, 28), temps, sky, agree),
         VStack({ align: "leading", spacing: 0, padding: 20, width: half, height: H }, week(v, w), Spacer({ minLength: 0 }), models(v, w), Spacer({ minLength: 0 }), scores(v, acc, w)))); }
-    const xl = f === "extraLarge", top = xl ? 190 : 156, w = W - 40;
+    const xl = f === "extraLarge", top = xl ? 190 : 150, w = W - 40;
     return ZStack(root, rule(W - 40, 1, 20, top - 2), VStack({ align: "leading", spacing: 0, ...FULL },
-      HStack({ spacing: 0, height: top, maxWidth: "infinity" }, VStack({ spacing: 4, width: 128 }, garment(v.kind, xl ? 104 : 88), temps), VStack({ align: "leading", spacing: 6, padding: { trailing: 20 }, ...LEFT }, ask(), verdict(v, 28), xl ? sky : null, xl ? agree : tail)),
+      HStack({ spacing: 0, height: top, maxWidth: "infinity" }, VStack({ spacing: 8, width: 128 }, garment(v.kind, xl ? 104 : 66), temps, xl ? null : chance), VStack({ align: "leading", spacing: 6, padding: { trailing: 20 }, ...LEFT }, ask(), verdict(v, 28), xl ? sky : null, xl ? agree : tail)),
       VStack({ align: "leading", spacing: 0, padding: { horizontal: 20, top: 12, bottom: 20 }, ...FULL }, week(v, w, xl ? 32 : 24), Spacer({ minLength: 0 }), xl ? [models(v, w), Spacer({ minLength: 0 })] : null, scores(v, acc, w))));
   },
   extraWide: ctx => widget.render(ctx),
   lockScreen: {
     circular: ctx => { const v = viewOf(ctx); return VStack({ spacing: 0 }, Icon(v ? v.k.icon : "cloud", { font: 20, label: v ? v.k.word : "Météo" }), Text(v ? v.deg(v.d.hi) : "–", { font: 17, weight: "semibold", lineLimit: 1, minScale: 0.6 })); },
-    rectangular: ctx => { const v = viewOf(ctx); return VStack({ align: "leading", spacing: 0, ...LEFT }, Text("Fait-tu frette?", { font: 15, weight: "semibold", lineLimit: 1 }), Text(v ? v.k.word + ", " + v.deg(v.d.hi) : "Météo à venir", { font: 15, lineLimit: 1 }), Text(v ? v.sky : "Sherbrooke", { font: 15, color: "secondary", lineLimit: 1 })); },
+    rectangular: ctx => { const v = viewOf(ctx); return VStack({ align: "leading", spacing: 0, ...LEFT }, Text("Fait-tu frette?", { font: 15, weight: "semibold", lineLimit: 1 }), Text(v ? v.k.word + ", " + v.deg(v.d.hi) : "Météo à venir", { font: 15, lineLimit: 1 }), Text(v ? v.chance : "Sherbrooke", { font: 15, color: "secondary", lineLimit: 1 })); },
     inline: ctx => { const v = viewOf(ctx); return Text(v ? v.k.word + ", " + v.deg(v.d.hi) + v.unit : "Coton ouaté: à venir"); },
   },
 };

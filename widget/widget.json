@@ -1,8 +1,8 @@
 {
  "harness": "1.1",
- "skill": "e73a1e9e.2fed83e8",
+ "skill": "e73a1e9e.bed7cdee",
  "name": "Coton ouaté",
- "prompt": "An iPhone weather widget for Sherbrooke that reads my GitHub weather file, compares GEM, GFS and ECMWF, shows where they agree, uncertain days and how accurate each has been. T-shirt from 15 degrees, coton ouaté below 15, coat below 5. A simple white line drawing on black of a coton ouaté, a T-shirt or a coat, inspired by the look of the song's artwork, with no funny characters, and the line: Heille, fait-tu frette? J'ai-tu besoin d'un coton ouaté?",
+ "prompt": "An iPhone weather widget for Sherbrooke that reads my GitHub weather file, compares GEM, GFS and ECMWF, shows where they agree, uncertain days and how accurate each has been. T-shirt from 15 degrees, coton ouaté below 15, coat below 5. A simple white line drawing on black of a coton ouaté, a T-shirt or a coat, inspired by the look of the song's artwork, with no funny characters, and the line: Heille, fait-tu frette? J'ai-tu besoin d'un coton ouaté? It also shows the chance of rain or snow, also in the small size, and says if it will be snow.",
  "look": {
   "level": 3,
   "style": "White line garment",
