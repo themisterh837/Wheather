@@ -1,17 +1,20 @@
 {
-  "generated_at": "2026-12-24T22:37:50-05:00",
+  "generated_at": "2026-12-24T22:51:11-05:00",
   "location": "Sherbrooke airport, Quebec",
   "timezone": "America/Toronto",
   "units": {
     "temperature": "°C",
-    "precipitation": "mm"
+    "precipitation": "mm",
+    "rain": "mm",
+    "snow": "cm",
+    "probability": "%"
   },
   "sources": [
     "Weather data by Open-Meteo.com (CC BY 4.0)",
     "Observations: Environment and Climate Change Canada"
   ],
   "forecast": {
-    "updated_at": "2026-12-24T22:37:50-05:00",
+    "updated_at": "2026-12-24T22:51:11-05:00",
     "days": [
       {
         "date": "2026-12-24",
@@ -19,6 +22,10 @@
           "high": 12.8,
           "low": 4.1,
           "precipitation": "wet",
+          "probability": 100,
+          "rain_mm": 17.4,
+          "snow_cm": 0.0,
+          "precipitation_type": "rain",
           "votes": {
             "wet": 3,
             "dry": 0
@@ -30,17 +37,26 @@
           "GEM": {
             "high": 12.8,
             "low": 3.7,
-            "precip": 12.9
+            "precip": 12.9,
+            "probability": 100,
+            "rain": 12.9,
+            "snow": 0.0
           },
           "GFS": {
             "high": 12.9,
             "low": 4.1,
-            "precip": 17.4
+            "precip": 17.4,
+            "probability": 95,
+            "rain": 17.4,
+            "snow": 0.0
           },
           "ECMWF": {
             "high": 11.6,
             "low": 4.2,
-            "precip": 32.9
+            "precip": 32.9,
+            "probability": 100,
+            "rain": 32.9,
+            "snow": 0.0
           }
         }
       },
@@ -50,6 +66,10 @@
           "high": 4.1,
           "low": -3.3,
           "precipitation": "wet",
+          "probability": 100,
+          "rain_mm": 11.8,
+          "snow_cm": 3.0,
+          "precipitation_type": "mixed",
           "votes": {
             "wet": 3,
             "dry": 0
@@ -61,17 +81,26 @@
           "GEM": {
             "high": 4.1,
             "low": -3.6,
-            "precip": 17.8
+            "precip": 17.8,
+            "probability": 100,
+            "rain": 13.5,
+            "snow": 3.01
           },
           "GFS": {
             "high": 5.7,
             "low": -3.3,
-            "precip": 19.8
+            "precip": 19.8,
+            "probability": 98,
+            "rain": 8.9,
+            "snow": 7.63
           },
           "ECMWF": {
             "high": 4.1,
             "low": -2.7,
-            "precip": 15.2
+            "precip": 15.2,
+            "probability": 100,
+            "rain": 11.8,
+            "snow": 2.45
           }
         }
       },
@@ -81,6 +110,10 @@
           "high": 3.0,
           "low": -2.9,
           "precipitation": "dry",
+          "probability": 2,
+          "rain_mm": 0.0,
+          "snow_cm": 0.0,
+          "precipitation_type": null,
           "votes": {
             "wet": 0,
             "dry": 3
@@ -92,17 +125,26 @@
           "GEM": {
             "high": 3.4,
             "low": -3.7,
-            "precip": 0.08
+            "precip": 0.08,
+            "probability": 15,
+            "rain": 0.0,
+            "snow": 0.05
           },
           "GFS": {
             "high": 2.3,
             "low": -2.4,
-            "precip": 0.0
+            "precip": 0.0,
+            "probability": 2,
+            "rain": 0.0,
+            "snow": 0.0
           },
           "ECMWF": {
             "high": 3.0,
             "low": -2.9,
-            "precip": 0.0
+            "precip": 0.0,
+            "probability": 0,
+            "rain": 0.0,
+            "snow": 0.0
           }
         }
       },
@@ -112,6 +154,10 @@
           "high": 3.8,
           "low": -2.2,
           "precipitation": "dry",
+          "probability": 5,
+          "rain_mm": 0.0,
+          "snow_cm": 0.0,
+          "precipitation_type": null,
           "votes": {
             "wet": 0,
             "dry": 3
@@ -123,17 +169,26 @@
           "GEM": {
             "high": 4.3,
             "low": -2.2,
-            "precip": 0.1
+            "precip": 0.1,
+            "probability": 15,
+            "rain": 0.1,
+            "snow": 0.0
           },
           "GFS": {
             "high": 1.9,
             "low": -5.4,
-            "precip": 0.0
+            "precip": 0.0,
+            "probability": 3,
+            "rain": 0.0,
+            "snow": 0.0
           },
           "ECMWF": {
             "high": 3.8,
             "low": -1.2,
-            "precip": 0.0
+            "precip": 0.0,
+            "probability": 5,
+            "rain": 0.0,
+            "snow": 0.0
           }
         }
       },
@@ -143,6 +198,10 @@
           "high": 4.0,
           "low": -0.5,
           "precipitation": "wet",
+          "probability": 87,
+          "rain_mm": 14.0,
+          "snow_cm": 2.4,
+          "precipitation_type": "mixed",
           "votes": {
             "wet": 3,
             "dry": 0
@@ -154,17 +213,26 @@
           "GEM": {
             "high": 2.4,
             "low": -0.7,
-            "precip": 31.5
+            "precip": 31.5,
+            "probability": 86,
+            "rain": 25.5,
+            "snow": 4.2
           },
           "GFS": {
             "high": 4.0,
             "low": -0.3,
-            "precip": 17.4
+            "precip": 17.4,
+            "probability": 87,
+            "rain": 14.0,
+            "snow": 2.38
           },
           "ECMWF": {
             "high": 4.8,
             "low": -0.5,
-            "precip": 10.7
+            "precip": 10.7,
+            "probability": 92,
+            "rain": 10.4,
+            "snow": 0.21
           }
         }
       },
@@ -174,6 +242,10 @@
           "high": 0.2,
           "low": -5.3,
           "precipitation": "wet",
+          "probability": 72,
+          "rain_mm": 0.1,
+          "snow_cm": 1.2,
+          "precipitation_type": "snow",
           "votes": {
             "wet": 3,
             "dry": 0
@@ -185,17 +257,26 @@
           "GEM": {
             "high": 0.2,
             "low": -5.8,
-            "precip": 3.3
+            "precip": 3.3,
+            "probability": 74,
+            "rain": 0.0,
+            "snow": 2.31
           },
           "GFS": {
             "high": -0.3,
             "low": -5.3,
-            "precip": 1.8
+            "precip": 1.8,
+            "probability": 72,
+            "rain": 0.1,
+            "snow": 1.19
           },
           "ECMWF": {
             "high": 3.6,
             "low": -0.5,
-            "precip": 2.1
+            "precip": 2.1,
+            "probability": 65,
+            "rain": 2.1,
+            "snow": 0.0
           }
         }
       },
@@ -205,6 +286,10 @@
           "high": -5.1,
           "low": -8.2,
           "precipitation": "wet",
+          "probability": 24,
+          "rain_mm": 0.0,
+          "snow_cm": 0.4,
+          "precipitation_type": "snow",
           "votes": {
             "wet": 2,
             "dry": 1
@@ -219,17 +304,26 @@
           "GEM": {
             "high": -5.2,
             "low": -8.2,
-            "precip": 0.0
+            "precip": 0.0,
+            "probability": 24,
+            "rain": 0.0,
+            "snow": 0.0
           },
           "GFS": {
             "high": -5.1,
             "low": -8.3,
-            "precip": 0.6
+            "precip": 0.6,
+            "probability": 7,
+            "rain": 0.0,
+            "snow": 0.42
           },
           "ECMWF": {
             "high": 0.4,
             "low": -5.8,
-            "precip": 1.6
+            "precip": 1.6,
+            "probability": 29,
+            "rain": 0.0,
+            "snow": 1.12
           }
         }
       }

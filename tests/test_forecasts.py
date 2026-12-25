@@ -15,8 +15,19 @@ def sample(high=1.0, low=-5.0, precip=0.0):
 class ForecastTests(unittest.TestCase):
     def test_parse_keeps_missing_values_as_none(self):
         days = f.parse_daily(sample())
-        self.assertEqual(days["2026-01-01"], {"high": 1.0, "low": -5.0, "precip": 0.0})
+        self.assertEqual(days["2026-01-01"], {
+            "high": 1.0, "low": -5.0, "precip": 0.0,
+            "probability": None, "rain": None, "snow": None})
         self.assertIsNone(days["2026-01-02"]["high"])
+
+    def test_extra_fields_and_showers_count_as_rain(self):
+        payload = sample()
+        payload["daily"].update(precipitation_probability_max=[80, None], rain_sum=[1.5, None],
+                                showers_sum=[0.5, 1], snowfall_sum=[3.2, 0])
+        days = f.parse_daily(payload)
+        self.assertEqual([days["2026-01-01"][k] for k in ("probability", "rain", "snow")],
+                         [80, 2.0, 3.2])
+        self.assertIsNone(days["2026-01-02"]["rain"])
 
     def test_empty_answer_is_an_error(self):
         empty = {"daily": {"time": ["2026-01-01"], **{k: [None] for k in f.FIELDS.values()}}}

@@ -36,6 +36,26 @@ class ConsensusTests(unittest.TestCase):
         self.assertIsNone(day()["high"])
         self.assertEqual(day((1, 0, 0))["uncertain_reasons"], ["too few models"])
 
+    def test_rain_snow_and_probability(self):
+        def model(precip, probability, rain, snow):
+            return {"high": 0, "low": -5, "precip": precip,
+                    "probability": probability, "rain": rain, "snow": snow}
+        snowy = consensus_for_day({"A": model(2, 60, 0, 2.5), "B": model(1, 75, 0, 1.2),
+                                   "C": model(0, 20, 0, 0)})
+        self.assertEqual((snowy["precipitation_type"], snowy["probability"], snowy["snow_cm"]),
+                         ("snow", 60, 1.2))
+        mixed = consensus_for_day({"A": model(9, 90, 5, 3), "B": model(9, 95, 6, 2)})
+        self.assertEqual(mixed["precipitation_type"], "mixed")
+        rain = consensus_for_day({"A": model(9, 90, 5, 0), "B": model(9, 95, 6, 0.1)})
+        self.assertEqual(rain["precipitation_type"], "rain")
+        dry = consensus_for_day({"A": model(0, 5, 0, 0), "B": model(0, 15, 0, 0)})
+        self.assertEqual((dry["precipitation_type"], dry["probability"]), (None, 10))
+
+    def test_older_data_without_the_extras(self):
+        c = day((1, 0, 1), (1, 0, 1))
+        self.assertIsNone(c["probability"])
+        self.assertIsNone(c["precipitation_type"])
+
     def test_build_days_merges_dates_in_order(self):
         v = {"high": 1, "low": 0, "precip": 0}
         days = build_days({"A": {"2026-01-02": v}, "B": {"2026-01-01": v, "2026-01-02": v}})

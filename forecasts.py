@@ -25,6 +25,13 @@ FIELDS = {
     "low": "temperature_2m_min",
     "precip": "precipitation_sum",
 }
+# Nice to have: a model that lacks one of these still counts.
+EXTRA_FIELDS = {
+    "probability": "precipitation_probability_max",  # %
+    "rain": "rain_sum",          # mm
+    "showers": "showers_sum",    # mm, added to the rain below
+    "snow": "snowfall_sum",      # cm
+}
 
 
 def get_json(url, params):
@@ -33,18 +40,26 @@ def get_json(url, params):
         try:
             with urllib.request.urlopen(full_url, timeout=30) as response:
                 return json.load(response)
-        except OSError:  # network problem or server error: wait and retry
+        except OSError as error:  # network problem or server error: wait and retry
             if attempt == 2:
                 raise
-            time.sleep(3 * (attempt + 1))
+            # 429 means "too many requests this minute", so wait for the next one.
+            busy = getattr(error, "code", None) == 429
+            time.sleep((35 if busy else 3) * (attempt + 1))
 
 
 def parse_daily(payload):
-    """Return {date: {"high", "low", "precip"}}; missing values stay None."""
+    """Return {date: {"high", "low", "precip", ...}}; missing values stay None."""
     daily = payload["daily"]
     days = {}
     for i, date in enumerate(daily["time"]):
-        days[date] = {name: daily[key][i] for name, key in FIELDS.items()}
+        day = {name: daily[key][i] for name, key in FIELDS.items()}
+        for name, key in EXTRA_FIELDS.items():
+            day[name] = daily[key][i] if key in daily else None
+        showers = day.pop("showers")
+        if day["rain"] is not None:
+            day["rain"] = round(day["rain"] + (showers or 0), 2)
+        days[date] = day
     if not any(v is not None for day in days.values() for v in day.values()):
         raise ValueError("the source returned no values")
     return days
@@ -58,7 +73,7 @@ def fetch_all(get=get_json):
             forecasts[name] = parse_daily(get(FORECAST_URL, {
                 "latitude": LATITUDE,
                 "longitude": LONGITUDE,
-                "daily": ",".join(FIELDS.values()),
+                "daily": ",".join([*FIELDS.values(), *EXTRA_FIELDS.values()]),
                 "models": model,
                 "timezone": TIMEZONE,
                 "forecast_days": 7,

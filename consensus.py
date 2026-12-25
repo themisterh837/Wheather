@@ -2,11 +2,21 @@
 from statistics import median
 
 WET_MM = 0.2          # a day is wet at this amount or more
+SNOW_CM = 0.2         # snowfall below this is not worth naming
 MAX_HIGH_SPREAD = 4   # highs further apart than this (in C) are "uncertain"
 
 
 def is_wet(mm):
     return round(mm, 2) >= WET_MM
+
+
+def precipitation_type(rain, snow):
+    """rain in mm, snow in cm: "rain", "snow", "mixed", or None if unknown."""
+    rainy = rain is not None and round(rain, 2) >= WET_MM
+    snowy = snow is not None and round(snow, 2) >= SNOW_CM
+    if rainy and snowy:
+        return "mixed"
+    return "rain" if rainy else "snow" if snowy else None
 
 
 def consensus_for_day(models):
@@ -26,11 +36,21 @@ def consensus_for_day(models):
     if len(highs) < 2 or len(votes) < 2:
         reasons.append("too few models")
 
+    def middle(key, digits):
+        found = values(key)
+        return round(median(found), digits) if found else None
+
+    rain, snow = middle("rain", 1), middle("snow", 1)
+
     return {
         "high": round(median(highs), 1) if highs else None,
         "low": round(median(lows), 1) if lows else None,
         # None means a tie (possible when a model is missing) or no votes.
         "precipitation": None if wet == dry else "wet" if wet > dry else "dry",
+        "probability": middle("probability", None),
+        "rain_mm": rain,
+        "snow_cm": snow,
+        "precipitation_type": None if dry > wet else precipitation_type(rain, snow),
         "votes": {"wet": wet, "dry": dry},
         "uncertain": bool(reasons),
         "uncertain_reasons": reasons,
