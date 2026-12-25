@@ -24,3 +24,8 @@ Python 3.9 or newer, nothing to install.
 Weather data by [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0, free for
 non-commercial use, under 10,000 calls a day; this uses 6). Observations:
 Environment and Climate Change Canada, station SHERBROOKE, climate ID 7028123.
+
+## Widget
+
+`widget/` holds the source of the "Coton ouaté" iPhone widget, which runs in the
+Claude app and reads `data/weather.json` from this repository.

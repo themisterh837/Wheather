@@ -1,2 +1,5 @@
 __pycache__/
 *.tmp
+widget/*
+!widget/widget.js
+!widget/widget.json
