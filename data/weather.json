@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T06:09:23-05:00",
+  "generated_at": "2026-12-30T06:03:31-05:00",
   "location": "Sherbrooke airport, Quebec",
   "timezone": "America/Toronto",
   "units": {
@@ -14,61 +14,17 @@
     "Observations: Environment and Climate Change Canada"
   ],
   "forecast": {
-    "updated_at": "2026-12-29T06:09:23-05:00",
+    "updated_at": "2026-12-30T06:03:31-05:00",
     "days": [
-      {
-        "date": "2026-12-29",
-        "consensus": {
-          "high": 0.8,
-          "low": -3.7,
-          "precipitation": "wet",
-          "probability": 100,
-          "rain_mm": 1.9,
-          "snow_cm": 6.0,
-          "precipitation_type": "mixed",
-          "votes": {
-            "wet": 3,
-            "dry": 0
-          },
-          "uncertain": false,
-          "uncertain_reasons": []
-        },
-        "models": {
-          "GEM": {
-            "high": 0.8,
-            "low": -3.7,
-            "precip": 10.4,
-            "probability": 100,
-            "rain": 1.9,
-            "snow": 5.95
-          },
-          "GFS": {
-            "high": 1.4,
-            "low": -1.0,
-            "precip": 9.5,
-            "probability": 92,
-            "rain": 1.0,
-            "snow": 5.95
-          },
-          "ECMWF": {
-            "high": 0.1,
-            "low": -4.0,
-            "precip": 12.4,
-            "probability": 100,
-            "rain": 2.2,
-            "snow": 7.14
-          }
-        }
-      },
       {
         "date": "2026-12-30",
         "consensus": {
-          "high": -3.7,
-          "low": -8.5,
+          "high": -3.0,
+          "low": -7.2,
           "precipitation": "wet",
-          "probability": 69,
+          "probability": 96,
           "rain_mm": 0.0,
-          "snow_cm": 1.4,
+          "snow_cm": 3.6,
           "precipitation_type": "snow",
           "votes": {
             "wet": 3,
@@ -79,36 +35,36 @@
         },
         "models": {
           "GEM": {
-            "high": -3.7,
-            "low": -6.6,
-            "precip": 4.93,
-            "probability": 81,
+            "high": -3.0,
+            "low": -6.7,
+            "precip": 7.5,
+            "probability": 100,
             "rain": 0.0,
-            "snow": 3.45
+            "snow": 5.25
           },
           "GFS": {
-            "high": -1.0,
-            "low": -9.4,
-            "precip": 1.93,
-            "probability": 69,
+            "high": -3.0,
+            "low": -7.2,
+            "precip": 0.4,
+            "probability": 51,
             "rain": 0.0,
-            "snow": 1.35
+            "snow": 0.28
           },
           "ECMWF": {
-            "high": -3.7,
-            "low": -8.5,
-            "precip": 0.6,
-            "probability": 33,
+            "high": -3.1,
+            "low": -8.6,
+            "precip": 5.1,
+            "probability": 96,
             "rain": 0.0,
-            "snow": 0.42
+            "snow": 3.57
           }
         }
       },
       {
         "date": "2026-12-31",
         "consensus": {
-          "high": -4.6,
-          "low": -12.1,
+          "high": -6.0,
+          "low": -13.6,
           "precipitation": "dry",
           "probability": 0,
           "rain_mm": 0.0,
@@ -123,24 +79,24 @@
         },
         "models": {
           "GEM": {
-            "high": -4.6,
-            "low": -12.1,
-            "precip": 0.0,
-            "probability": 5,
-            "rain": 0.0,
-            "snow": 0.0
-          },
-          "GFS": {
-            "high": -3.9,
-            "low": -10.9,
+            "high": -6.0,
+            "low": -13.6,
             "precip": 0.0,
             "probability": 0,
             "rain": 0.0,
             "snow": 0.0
           },
+          "GFS": {
+            "high": -5.6,
+            "low": -10.7,
+            "precip": 0.0,
+            "probability": 1,
+            "rain": 0.0,
+            "snow": 0.0
+          },
           "ECMWF": {
-            "high": -7.2,
-            "low": -13.6,
+            "high": -7.3,
+            "low": -14.6,
             "precip": 0.0,
             "probability": 0,
             "rain": 0.0,
@@ -152,9 +108,9 @@
         "date": "2027-01-01",
         "consensus": {
           "high": -3.8,
-          "low": -13.6,
+          "low": -15.1,
           "precipitation": "dry",
-          "probability": 2,
+          "probability": 4,
           "rain_mm": 0.0,
           "snow_cm": 0.0,
           "precipitation_type": null,
@@ -168,25 +124,25 @@
         "models": {
           "GEM": {
             "high": -3.8,
-            "low": -14.1,
+            "low": -14.4,
             "precip": 0.0,
-            "probability": 19,
+            "probability": 10,
             "rain": 0.0,
             "snow": 0.0
           },
           "GFS": {
-            "high": -2.1,
-            "low": -11.6,
+            "high": -1.4,
+            "low": -15.1,
             "precip": 0.0,
-            "probability": 1,
+            "probability": 2,
             "rain": 0.0,
             "snow": 0.0
           },
           "ECMWF": {
-            "high": -5.9,
-            "low": -13.6,
+            "high": -4.7,
+            "low": -15.4,
             "precip": 0.0,
-            "probability": 2,
+            "probability": 4,
             "rain": 0.0,
             "snow": 0.0
           }
@@ -195,10 +151,145 @@
       {
         "date": "2027-01-02",
         "consensus": {
-          "high": -6.2,
-          "low": -15.5,
+          "high": -4.5,
+          "low": -15.7,
+          "precipitation": "dry",
+          "probability": 6,
+          "rain_mm": 0.0,
+          "snow_cm": 0.0,
+          "precipitation_type": null,
+          "votes": {
+            "wet": 1,
+            "dry": 2
+          },
+          "uncertain": true,
+          "uncertain_reasons": [
+            "highs differ",
+            "precipitation vote split"
+          ]
+        },
+        "models": {
+          "GEM": {
+            "high": -4.5,
+            "low": -15.7,
+            "precip": 0.0,
+            "probability": 29,
+            "rain": 0.0,
+            "snow": 0.0
+          },
+          "GFS": {
+            "high": -0.6,
+            "low": -13.8,
+            "precip": 0.2,
+            "probability": 6,
+            "rain": 0.0,
+            "snow": 0.14
+          },
+          "ECMWF": {
+            "high": -8.1,
+            "low": -16.8,
+            "precip": 0.0,
+            "probability": 6,
+            "rain": 0.0,
+            "snow": 0.0
+          }
+        }
+      },
+      {
+        "date": "2027-01-03",
+        "consensus": {
+          "high": -7.3,
+          "low": -16.1,
           "precipitation": "dry",
           "probability": 4,
+          "rain_mm": 0.0,
+          "snow_cm": 0.0,
+          "precipitation_type": null,
+          "votes": {
+            "wet": 0,
+            "dry": 3
+          },
+          "uncertain": false,
+          "uncertain_reasons": []
+        },
+        "models": {
+          "GEM": {
+            "high": -8.2,
+            "low": -18.3,
+            "precip": 0.0,
+            "probability": 14,
+            "rain": 0.0,
+            "snow": 0.0
+          },
+          "GFS": {
+            "high": -4.7,
+            "low": -16.1,
+            "precip": 0.0,
+            "probability": 4,
+            "rain": 0.0,
+            "snow": 0.0
+          },
+          "ECMWF": {
+            "high": -7.3,
+            "low": -14.5,
+            "precip": 0.0,
+            "probability": 2,
+            "rain": 0.0,
+            "snow": 0.0
+          }
+        }
+      },
+      {
+        "date": "2027-01-04",
+        "consensus": {
+          "high": -5.5,
+          "low": -17.9,
+          "precipitation": "dry",
+          "probability": 4,
+          "rain_mm": 0.0,
+          "snow_cm": 0.0,
+          "precipitation_type": null,
+          "votes": {
+            "wet": 0,
+            "dry": 3
+          },
+          "uncertain": false,
+          "uncertain_reasons": []
+        },
+        "models": {
+          "GEM": {
+            "high": -7.3,
+            "low": -19.6,
+            "precip": 0.0,
+            "probability": 5,
+            "rain": 0.0,
+            "snow": 0.0
+          },
+          "GFS": {
+            "high": -4.7,
+            "low": -17.9,
+            "precip": 0.0,
+            "probability": 0,
+            "rain": 0.0,
+            "snow": 0.0
+          },
+          "ECMWF": {
+            "high": -5.5,
+            "low": -17.8,
+            "precip": 0.0,
+            "probability": 4,
+            "rain": 0.0,
+            "snow": 0.0
+          }
+        }
+      },
+      {
+        "date": "2027-01-05",
+        "consensus": {
+          "high": -4.6,
+          "low": -21.2,
+          "precipitation": "dry",
+          "probability": 5,
           "rain_mm": 0.0,
           "snow_cm": 0.0,
           "precipitation_type": null,
@@ -213,114 +304,26 @@
         },
         "models": {
           "GEM": {
-            "high": -6.2,
-            "low": -16.8,
-            "precip": 0.0,
-            "probability": 10,
-            "rain": 0.0,
-            "snow": 0.0
-          },
-          "GFS": {
-            "high": -2.7,
-            "low": -11.2,
-            "precip": 0.0,
-            "probability": 4,
-            "rain": 0.0,
-            "snow": 0.0
-          },
-          "ECMWF": {
-            "high": -7.3,
-            "low": -15.5,
-            "precip": 0.0,
-            "probability": 4,
-            "rain": 0.0,
-            "snow": 0.0
-          }
-        }
-      },
-      {
-        "date": "2027-01-03",
-        "consensus": {
-          "high": -8.6,
-          "low": -15.6,
-          "precipitation": "dry",
-          "probability": 4,
-          "rain_mm": 0.0,
-          "snow_cm": 0.0,
-          "precipitation_type": null,
-          "votes": {
-            "wet": 0,
-            "dry": 3
-          },
-          "uncertain": false,
-          "uncertain_reasons": []
-        },
-        "models": {
-          "GEM": {
-            "high": -8.6,
-            "low": -17.1,
-            "precip": 0.0,
-            "probability": 11,
-            "rain": 0.0,
-            "snow": 0.0
-          },
-          "GFS": {
-            "high": -5.3,
-            "low": -11.9,
-            "precip": 0.0,
-            "probability": 4,
-            "rain": 0.0,
-            "snow": 0.0
-          },
-          "ECMWF": {
-            "high": -9.0,
-            "low": -15.6,
-            "precip": 0.0,
-            "probability": 0,
-            "rain": 0.0,
-            "snow": 0.0
-          }
-        }
-      },
-      {
-        "date": "2027-01-04",
-        "consensus": {
-          "high": -7.3,
-          "low": -16.9,
-          "precipitation": "dry",
-          "probability": 2,
-          "rain_mm": 0.0,
-          "snow_cm": 0.0,
-          "precipitation_type": null,
-          "votes": {
-            "wet": 0,
-            "dry": 3
-          },
-          "uncertain": false,
-          "uncertain_reasons": []
-        },
-        "models": {
-          "GEM": {
-            "high": -6.2,
-            "low": -18.9,
+            "high": -7.8,
+            "low": -22.3,
             "precip": 0.0,
             "probability": 1,
             "rain": 0.0,
             "snow": 0.0
           },
           "GFS": {
-            "high": -8.2,
-            "low": -16.0,
+            "high": 0.0,
+            "low": -15.1,
             "precip": 0.0,
-            "probability": 2,
+            "probability": 7,
             "rain": 0.0,
             "snow": 0.0
           },
           "ECMWF": {
-            "high": -7.3,
-            "low": -16.9,
+            "high": -4.6,
+            "low": -21.2,
             "precip": 0.0,
-            "probability": 2,
+            "probability": 5,
             "rain": 0.0,
             "snow": 0.0
           }
@@ -330,13 +333,13 @@
   },
   "accuracy": {
     "GEM": {
-      "scored_on": "2026-12-29",
+      "scored_on": "2026-12-30",
       "last_7_days": {
-        "temp_error_c": 1.1,
+        "temp_error_c": 1.0,
         "temp_days": 7,
         "precip_correct_pct": 100,
         "precip_days": 7,
-        "text": "GEM: off by 1.1 °C, 100% on precip"
+        "text": "GEM: off by 1.0 °C, 100% on precip"
       },
       "last_30_days": {
         "temp_error_c": 1.3,
@@ -347,30 +350,30 @@
       }
     },
     "GFS": {
-      "scored_on": "2026-12-29",
+      "scored_on": "2026-12-30",
       "last_7_days": {
-        "temp_error_c": 1.2,
+        "temp_error_c": 1.4,
         "temp_days": 7,
         "precip_correct_pct": 86,
         "precip_days": 7,
-        "text": "GFS: off by 1.2 °C, 86% on precip"
+        "text": "GFS: off by 1.4 °C, 86% on precip"
       },
       "last_30_days": {
-        "temp_error_c": 1.8,
+        "temp_error_c": 1.9,
         "temp_days": 30,
         "precip_correct_pct": 80,
         "precip_days": 30,
-        "text": "GFS: off by 1.8 °C, 80% on precip"
+        "text": "GFS: off by 1.9 °C, 80% on precip"
       }
     },
     "ECMWF": {
-      "scored_on": "2026-12-29",
+      "scored_on": "2026-12-30",
       "last_7_days": {
-        "temp_error_c": 1.3,
+        "temp_error_c": 1.1,
         "temp_days": 7,
         "precip_correct_pct": 100,
         "precip_days": 7,
-        "text": "ECMWF: off by 1.3 °C, 100% on precip"
+        "text": "ECMWF: off by 1.1 °C, 100% on precip"
       },
       "last_30_days": {
         "temp_error_c": 1.5,
